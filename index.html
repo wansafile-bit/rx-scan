@@ -66,6 +66,10 @@ tr:nth-child(even) td{background:#fafcff}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;z-index:99;transition:.25s;max-width:92%;text-align:center}
 .toast.on{transform:translateX(-50%) translateY(0)}.toast.err{background:var(--red)}.toast.ok{background:var(--green)}
 .empty{color:var(--mut);text-align:center;padding:20px;font-weight:400}
+.conn{display:flex;align-items:center;gap:8px;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:14.5px;background:#eef2ff;color:#3730a3}
+.conn.ok{background:#dcfce7;color:#166534}.conn.bad{background:#fee2e2;color:#991b1b}.conn button{margin-left:auto;flex:none}
+details.set summary{cursor:pointer;font-size:16px;list-style:none}details.set summary::-webkit-details-marker{display:none}
+details.set .f{margin-top:10px}details.set .f span{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
 .hint{font-size:12.5px;color:var(--mut);font-weight:400;margin-top:8px}
 @media(max-width:700px){.two{grid-template-columns:1fr}.kpi b{font-size:26px}header{position:static;padding-top:10px}.top small{display:none}.clock b{font-size:18px}}
 </style></head>
@@ -80,6 +84,7 @@ tr:nth-child(even) td{background:#fafcff}
 <main>
 <!-- ===== หน้าสแกน ===== -->
 <section class="page on" id="scan">
+  <div class="conn" id="conn">⏳ กำลังเชื่อมต่อระบบ...</div>
   <div class="card">
     <span class="lbl">ขั้นตอน</span>
     <div class="seg"><button class="d" data-s="จัดยา">📦 จัดยา<small>Dispensing</small></button><button class="c" data-s="เช็คยา">✅ เช็คยา<small>Checking</small></button></div>
@@ -105,6 +110,13 @@ tr:nth-child(even) td{background:#fafcff}
     <div class="mystat"><div><b id="mD">0</b><span>จัดยา</span></div><div><b id="mC">0</b><span>เช็คยา</span></div><div><b id="mA">–</b><span>เฉลี่ย จัด→เช็ค (นาที)</span></div></div>
     <ul class="recent" id="recent"></ul>
   </div>
+
+  <div class="card"><details class="set" id="setBox">
+    <summary>⚙️ ตั้งค่าการเชื่อมต่อ</summary>
+    <div class="f"><span>URL ของ Apps Script Web App (ขึ้นต้น https://script.google.com/macros/s/ ลงท้าย /exec)</span><input id="setUrl" autocomplete="off"></div>
+    <div class="f"><span>รหัสเข้าใช้งาน (API_KEY)</span><input id="setKey" autocomplete="off"></div>
+    <div class="row"><button class="btn g" style="flex:1" onclick="saveSet()">💾 บันทึกและทดสอบการเชื่อมต่อ</button></div>
+  </details></div>
 </section>
 
 <!-- ===== Dashboard ===== -->
@@ -141,12 +153,26 @@ tr:nth-child(even) td{background:#fafcff}
 <script>
 /* ===== ตั้งค่า: วาง URL ของ Apps Script Web App (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwDmzYEhqyy-KxH-jABLkyMv9_6B_-Bq6QZyuVrgrY7u6gdG6NoHCjiLfFxz3dHcZzN/exec';
+const API_KEY_DEFAULT = '';   // (ไม่บังคับ) ใส่รหัสเข้าใช้งานไว้ล่วงหน้า เช่น 'PBH-OPD-2569' จะได้ไม่ต้องพิมพ์ในมือถือ
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-function getKey(again){let k=LS.get('rx_key','');if(!k||again){k=(prompt(again?'รหัสเข้าใช้งานไม่ถูกต้อง กรุณาใส่ใหม่':'ใส่รหัสเข้าใช้งานของหน่วยงาน')||'').trim();LS.set('rx_key',k)}return k}
-function api(action,body={},retry){return fetch(API_URL,{method:'POST',body:JSON.stringify({...body,action,key:getKey()})})
-  .then(r=>r.json()).then(j=>{if(j.auth===false){if(!retry){getKey(true);return api(action,body,true)}throw new Error(j.error)}if(j.error)throw new Error(j.error);return j.data})}
+const apiUrl=()=>LS.get('rx_api','')||API_URL;
+function getKey(again){let k=LS.get('rx_key','')||API_KEY_DEFAULT;if(!k||again){k=(prompt(again?'รหัสเข้าใช้งานไม่ถูกต้อง กรุณาใส่ใหม่':'ใส่รหัสเข้าใช้งานของหน่วยงาน')||'').trim();LS.set('rx_key',k)}return k}
+class NetErr extends Error{}
+function api(action,body={},retry){
+  const url=apiUrl().trim();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url))return Promise.reject(new Error('URL ไม่ถูกต้อง: ต้องขึ้นต้น https://script.google.com/macros/s/ และลงท้าย /exec'));
+  return fetch(url,{method:'POST',body:JSON.stringify({...body,action,key:getKey()})})
+    .catch(()=>{throw new NetErr('เชื่อมต่อไม่ได้: ตรวจอินเทอร์เน็ต หรือ Web App ยังไม่ได้ตั้งผู้มีสิทธิ์เข้าถึงเป็น "ทุกคน (Anyone)"')})
+    .then(r=>r.text()).then(t=>{let j;try{j=JSON.parse(t)}catch(e){throw new Error('Apps Script ไม่ได้ตอบเป็นข้อมูล: ตั้งผู้มีสิทธิ์เข้าถึงเป็น "ทุกคน (Anyone)" แล้ว Deploy เวอร์ชันใหม่')}
+      if(j.auth===false){if(!retry){getKey(true);return api(action,body,true)}throw new Error(j.error)}
+      if(j.error)throw new Error(j.error);return j.data})}
+function setConn(ok,msg){const c=$('#conn');c.className='conn '+(ok?'ok':'bad');c.innerHTML=(ok?'🟢 ':'🔴 ')+esc(msg)+(ok?'':' <button class="btn s r" onclick="loadCfg()">ลองใหม่</button>');if(!ok)$('#setBox').open=true}
+function loadCfg(){$('#conn').className='conn';$('#conn').textContent='⏳ กำลังเชื่อมต่อระบบ...';
+  return api('config').then(c=>{CFG=c;LS.set('rx_cfg',c);renderCfg();renderMine();setConn(true,`เชื่อมต่อแล้ว · บุคลากร ${c.staff.length} คน · ${c.stations.length} จุด`)})
+    .catch(e=>setConn(false,e.message))}
+function saveSet(){LS.set('rx_api',$('#setUrl').value.trim());LS.set('rx_key',$('#setKey').value.trim());loadCfg().then(()=>{if($('#conn').classList.contains('ok')){$('#setBox').open=false;toast('บันทึกแล้ว','ok')}})}
 let CFG=LS.get('rx_cfg',{staff:[],stations:[]}), STEP=LS.get('rx_step','จัดยา'), scanner=null, camOn=false, lastTxt='', lastAt=0, busy=false, PAIRS=[];
 const pad=n=>String(n).padStart(2,'0'), hms=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()), today=()=>ymd(new Date());
@@ -173,7 +199,8 @@ $('#name').onchange=()=>{const s=CFG.staff.find(x=>x.name===$('#name').value);$(
 $('#code').onchange=()=>{const s=CFG.staff.find(x=>x.code===$('#code').value);$('#name').value=s?s.name:'';saveSel();renderMine();autoCam()};
 $('#station').onchange=()=>{saveSel();autoCam()};
 renderCfg();setStep(STEP);renderMine();renderQ();
-api('config').then(c=>{CFG=c;LS.set('rx_cfg',c);renderCfg();renderMine()}).catch(e=>toast('โหลดรายชื่อไม่สำเร็จ: '+e.message,'err'));
+$('#setUrl').value=apiUrl();$('#setKey').value=LS.get('rx_key','')||API_KEY_DEFAULT;
+loadCfg();
 $('#f1').value=$('#f2').value=today();$('#tg').value=LS.get('rx_tg',15);
 
 /* ---------- เสียง/แจ้งเตือน ---------- */
@@ -217,7 +244,7 @@ function submitVN(raw,force){
       if(r.dup){beep(false);if(confirm(`VN ${vn}\nถูกบันทึก "${STEP}" แล้วเมื่อ ${r.prevTime} น.\nโดย ${r.prevBy}\n\nต้องการบันทึกซ้ำหรือไม่?`))return submitVN(vn,true);showRes({vn,err:'ยกเลิก (บันทึกซ้ำ)'});return resume()}
       beep(true);$('#vn').value='';showRes(r);addMine(r);resume();})
     .catch(e=>{busy=false;beep(false);
-      if(!(e instanceof TypeError)){showRes({vn,err:e.message})}else{const q=LS.get('rx_q',[]);p.force=true;p.at=Date.now();q.push(p);LS.set('rx_q',q);renderQ();showRes({vn,err:'เน็ตขัดข้อง เก็บไว้ส่งซ้ำแล้ว'})}
+      if(!(e instanceof NetErr)){showRes({vn,err:e.message})}else{const q=LS.get('rx_q',[]);p.force=true;p.at=Date.now();q.push(p);LS.set('rx_q',q);renderQ();showRes({vn,err:'เน็ตขัดข้อง เก็บไว้ส่งซ้ำแล้ว'})}
       resume();});
 }
 function resume(){if(scanner&&camOn)setTimeout(()=>{try{scanner.resume()}catch(e){}},700)}
