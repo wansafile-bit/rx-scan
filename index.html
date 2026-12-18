@@ -114,7 +114,6 @@ details.set .f{margin-top:10px}details.set .f span{font-size:13px;color:var(--mu
   <div class="card"><details class="set" id="setBox">
     <summary>⚙️ ตั้งค่าการเชื่อมต่อ</summary>
     <div class="f"><span>URL ของ Apps Script Web App (ขึ้นต้น https://script.google.com/macros/s/ ลงท้าย /exec)</span><input id="setUrl" autocomplete="off"></div>
-    <div class="f"><span>รหัสเข้าใช้งาน (API_KEY)</span><input id="setKey" autocomplete="off"></div>
     <div class="row"><button class="btn g" style="flex:1" onclick="saveSet()">💾 บันทึกและทดสอบการเชื่อมต่อ</button></div>
   </details></div>
 </section>
@@ -151,14 +150,14 @@ details.set .f{margin-top:10px}details.set .f span{font-size:13px;color:var(--mu
 <div class="toast" id="toast"></div>
 
 <script>
-/* ===== ตั้งค่า: วาง URL ของ Apps Script Web App (ลงท้าย /exec) ===== */
+/* ===== ตั้งค่า: URL ของ Apps Script Web App (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwDmzYEhqyy-KxH-jABLkyMv9_6B_-Bq6QZyuVrgrY7u6gdG6NoHCjiLfFxz3dHcZzN/exec';
-const API_KEY_DEFAULT = '1234';   // (ไม่บังคับ) ใส่รหัสเข้าใช้งานไว้ล่วงหน้า เช่น 'PBH-OPD-2569' จะได้ไม่ต้องพิมพ์ในมือถือ
+const API_KEY_DEFAULT = '';   // ไม่ใช้รหัส (เว้นว่างไว้)
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const apiUrl=()=>LS.get('rx_api','')||API_URL;
-function getKey(again){let k=LS.get('rx_key','')||API_KEY_DEFAULT;if(!k||again){k=(prompt(again?'รหัสเข้าใช้งานไม่ถูกต้อง กรุณาใส่ใหม่':'ใส่รหัสเข้าใช้งานของหน่วยงาน')||'').trim();LS.set('rx_key',k)}return k}
+function getKey(again){let k=LS.get('rx_key','')||API_KEY_DEFAULT;if(again){k=(prompt('ระบบต้องใช้รหัสเข้าใช้งาน กรุณาใส่รหัส')||'').trim();LS.set('rx_key',k)}return k}
 class NetErr extends Error{}
 function api(action,body={},retry){
   const url=apiUrl().trim();
@@ -172,7 +171,7 @@ function setConn(ok,msg){const c=$('#conn');c.className='conn '+(ok?'ok':'bad');
 function loadCfg(){$('#conn').className='conn';$('#conn').textContent='⏳ กำลังเชื่อมต่อระบบ...';
   return api('config').then(c=>{CFG=c;LS.set('rx_cfg',c);renderCfg();renderMine();setConn(true,`เชื่อมต่อแล้ว · บุคลากร ${c.staff.length} คน · ${c.stations.length} จุด`)})
     .catch(e=>setConn(false,e.message))}
-function saveSet(){LS.set('rx_api',$('#setUrl').value.trim());LS.set('rx_key',$('#setKey').value.trim());loadCfg().then(()=>{if($('#conn').classList.contains('ok')){$('#setBox').open=false;toast('บันทึกแล้ว','ok')}})}
+function saveSet(){LS.set('rx_api',$('#setUrl').value.trim());loadCfg().then(()=>{if($('#conn').classList.contains('ok')){$('#setBox').open=false;toast('บันทึกแล้ว','ok')}})}
 let CFG=LS.get('rx_cfg',{staff:[],stations:[]}), STEP=LS.get('rx_step','จัดยา'), scanner=null, camOn=false, lastTxt='', lastAt=0, busy=false, PAIRS=[];
 const pad=n=>String(n).padStart(2,'0'), hms=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()), today=()=>ymd(new Date());
@@ -199,7 +198,7 @@ $('#name').onchange=()=>{const s=CFG.staff.find(x=>x.name===$('#name').value);$(
 $('#code').onchange=()=>{const s=CFG.staff.find(x=>x.code===$('#code').value);$('#name').value=s?s.name:'';saveSel();renderMine();autoCam()};
 $('#station').onchange=()=>{saveSel();autoCam()};
 renderCfg();setStep(STEP);renderMine();renderQ();
-$('#setUrl').value=apiUrl();$('#setKey').value=LS.get('rx_key','')||API_KEY_DEFAULT;
+$('#setUrl').value=apiUrl();
 loadCfg();
 $('#f1').value=$('#f2').value=today();$('#tg').value=LS.get('rx_tg',15);
 
