@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>Rx Time Scan | ลงเวลาจัด-เช็คยา</title>
+<meta name="theme-color" content="#1e40af">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue2:#0ea5e9;--green:#059669;--green2:#10b981;--amber:#d97706;--red:#dc2626;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'IBM Plex Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;font-weight:600}
+header{background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#0ea5e9);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:20;box-shadow:0 6px 20px rgba(30,58,138,.25)}
+.top{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px}
+.top h1{font-size:18px;font-weight:700;line-height:1.2}.top small{font-weight:400;opacity:.85;font-size:12.5px}
+.clock{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}.clock b{font-size:22px;display:block;line-height:1}.clock span{font-size:11.5px;opacity:.85;font-weight:400}
+nav{display:flex;gap:4px;margin-top:12px}
+nav button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.8);font:inherit;font-size:15px;padding:10px 4px;border-radius:12px 12px 0 0;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--blue)}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.page{display:none}.page.on{display:block}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);border:1px solid var(--line)}
+.lbl{font-size:13px;color:var(--mut);margin-bottom:6px;display:block}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 8px;font:inherit;font-size:20px;font-weight:700;color:var(--mut);cursor:pointer;transition:.15s}
+.seg button small{display:block;font-size:12px;font-weight:400}
+.seg .d.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.seg .c.on{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(5,150,105,.3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+select,input{width:100%;font:inherit;font-size:17px;font-weight:600;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+select:focus,input:focus{border-color:var(--blue)}
+.btn{border:0;border-radius:14px;padding:14px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;color:#fff;background:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.big{width:100%;font-size:20px;padding:18px}.btn.g{background:var(--green)}.btn.r{background:var(--red)}.btn.o{background:#fff;color:var(--blue);border:2px solid var(--blue)}.btn.s{padding:10px 14px;font-size:15px}
+.mode-d .btn.main{background:linear-gradient(135deg,var(--blue),var(--blue2))}.mode-c .btn.main{background:linear-gradient(135deg,var(--green),var(--green2))}
+#reader{border-radius:14px;overflow:hidden;margin-top:12px;display:none;background:#000}#reader video{border-radius:14px}
+.row{display:flex;gap:8px;margin-top:10px}.row input{flex:1}
+.res{display:none;border-radius:16px;padding:16px;margin-top:12px;color:#fff}
+.res.d{background:linear-gradient(135deg,var(--blue),var(--blue2))}.res.c{background:linear-gradient(135deg,var(--green),var(--green2))}.res.e{background:var(--red)}
+.res .vn{font-size:28px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums}.res .meta{font-weight:400;font-size:14.5px;opacity:.95;margin-top:4px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:700}
+.p-d{background:#dbeafe;color:#1d4ed8}.p-c{background:#d1fae5;color:#047857}.p-w{background:#fef3c7;color:#b45309}.p-r{background:#fee2e2;color:#b91c1c}
+.recent li{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.recent li:last-child{border:0}.recent .t{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums;font-size:14px}
+.mystat{display:flex;gap:10px;margin-bottom:10px}.mystat div{flex:1;background:#f8fafc;border-radius:12px;padding:10px;text-align:center}.mystat b{font-size:24px;display:block}
+.mystat span{font-size:12px;color:var(--mut)}
+.q{display:none;background:#fef3c7;color:#92400e;border-radius:12px;padding:10px 12px;margin-top:10px;align-items:center;gap:8px}
+.q button{margin-left:auto}
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.filter>div{flex:1;min-width:130px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.kpi:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--blue))}
+.kpi span{font-size:13px;color:var(--mut)}.kpi b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}.kpi i{font-style:normal;font-size:12.5px;color:var(--mut);font-weight:400}
+h3{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:170px;padding-top:10px;overflow-x:auto}
+.bar{flex:1;min-width:22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar .stk{width:100%;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
+.bar .x{font-size:11px;color:var(--mut);margin-top:4px}.bar .n{font-size:11px;color:var(--ink)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.hb{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}.hb .nm{width:38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .tr{flex:1;background:#f1f5f9;border-radius:99px;height:14px;overflow:hidden;display:flex}.hb .v{width:56px;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;white-space:nowrap}
+th{background:#eff6ff;color:#1e3a8a;text-align:left;padding:10px;position:sticky;top:0}
+td{padding:9px 10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr:nth-child(even) td{background:#fafcff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;z-index:99;transition:.25s;max-width:92%;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}.toast.err{background:var(--red)}.toast.ok{background:var(--green)}
+.empty{color:var(--mut);text-align:center;padding:20px;font-weight:400}
+.hint{font-size:12.5px;color:var(--mut);font-weight:400;margin-top:8px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.kpi b{font-size:26px}header{position:static;padding-top:10px}.top small{display:none}.clock b{font-size:18px}}
+</style></head>
+<body>
+<header>
+  <div class="top"><div class="logo">💊</div>
+    <div><h1>Rx Time Scan</h1><small>ระบบลงเวลาจัดยา–เช็คยา ด้วยบาร์โค้ด VN</small></div>
+    <div class="clock"><b id="clk">--:--:--</b><span id="dte"></span></div></div>
+  <nav><button class="on" data-p="scan">📷 สแกน</button><button data-p="dash">📊 Dashboard</button><button data-p="tbl">📋 ตารางข้อมูล</button></nav>
+</header>
+
+<main>
+<!-- ===== หน้าสแกน ===== -->
+<section class="page on" id="scan">
+  <div class="card">
+    <span class="lbl">ขั้นตอน</span>
+    <div class="seg"><button class="d" data-s="จัดยา">📦 จัดยา<small>Dispensing</small></button><button class="c" data-s="เช็คยา">✅ เช็คยา<small>Checking</small></button></div>
+  </div>
+  <div class="card"><div class="grid2">
+    <div class="full"><span class="lbl">จุดปฏิบัติงาน</span><select id="station"></select></div>
+    <div><span class="lbl">ชื่อบุคลากร</span><select id="name"></select></div>
+    <div><span class="lbl">รหัส</span><select id="code"></select></div>
+  </div></div>
+
+  <div class="card" id="scanCard">
+    <button class="btn big main" id="btnCam">📷 เปิดกล้องสแกน VN</button>
+    <div id="reader"></div>
+    <div class="row"><input id="vn" inputmode="numeric" placeholder="หรือพิมพ์ / ยิงเครื่องสแกน VN แล้วกด Enter" autocomplete="off"></div>
+    <div class="res" id="res"></div>
+    <div class="q" id="q">⚠️ <span id="qn"></span><button class="btn s" onclick="flushQ()">ส่งซ้ำ</button></div>
+    <div class="row"><button class="btn s main" style="flex:1" onclick="submitVN($('#vn').value)">💾 บันทึก VN ที่พิมพ์</button></div>
+    <p class="hint">เปิดกล้องครั้งเดียวแล้วสแกนต่อเนื่องได้เลย ระบบบันทึกอัตโนมัติทุกครั้งที่อ่านบาร์โค้ดได้ (มีเสียง+สั่น) · ใช้เครื่องยิงบาร์โค้ดยิงเข้าช่องด้านบนได้</p>
+  </div>
+
+  <div class="card">
+    <h3>🧾 ล่าสุดของฉันวันนี้</h3>
+    <div class="mystat"><div><b id="mD">0</b><span>จัดยา</span></div><div><b id="mC">0</b><span>เช็คยา</span></div><div><b id="mA">–</b><span>เฉลี่ย จัด→เช็ค (นาที)</span></div></div>
+    <ul class="recent" id="recent"></ul>
+  </div>
+</section>
+
+<!-- ===== Dashboard ===== -->
+<section class="page" id="dash">
+  <div class="card filter">
+    <div><span class="lbl">ตั้งแต่</span><input type="date" id="f1"></div>
+    <div><span class="lbl">ถึง</span><input type="date" id="f2"></div>
+    <div style="max-width:140px"><span class="lbl">เป้าหมาย (นาที)</span><input type="number" id="tg" min="1" value="15"></div>
+    <button class="btn" onclick="loadData()">🔄 โหลด</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><h3>⏰ จำนวนงานรายชั่วโมง</h3><div class="bars" id="hours"></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>จัดยา</span><span><i style="background:var(--green2)"></i>เช็คยา</span></div></div>
+  <div class="two">
+    <div class="card"><h3>⏱️ การกระจายเวลา จัด→เช็ค</h3><div id="dist"></div></div>
+    <div class="card"><h3>📍 ตามจุดปฏิบัติงาน</h3><div id="sta"></div></div>
+  </div>
+  <div class="card"><h3>👥 สถิติรายบุคคล</h3><div class="tw"><table><thead><tr><th>ชื่อบุคลากร</th><th>รหัส</th><th>จัดยา</th><th>เช็คยา</th><th>รวม</th><th>เฉลี่ยงานที่จัด→ถูกเช็ค (นาที)</th></tr></thead><tbody id="staff"></tbody></table></div></div>
+</section>
+
+<!-- ===== ตาราง ===== -->
+<section class="page" id="tbl">
+  <div class="card filter">
+    <div><span class="lbl">ค้นหา VN / ชื่อ</span><input id="srch" placeholder="พิมพ์เพื่อค้นหา"></div>
+    <div style="max-width:170px"><span class="lbl">สถานะ</span><select id="fs"><option value="">ทั้งหมด</option><option>รอเช็ค</option><option>ตามเป้า</option><option>เกินเป้า</option><option>ไม่พบเวลาจัด</option></select></div>
+    <button class="btn g" onclick="csv()">⬇️ CSV</button>
+  </div>
+  <div class="card"><p class="hint" id="tinfo" style="margin:0 0 10px"></p><div class="tw" style="max-height:70vh">
+    <table><thead><tr><th>#</th><th>VN</th><th>เวลาจัด</th><th>ผู้จัด</th><th>จุดจัด</th><th>เวลาเช็ค</th><th>ผู้เช็ค</th><th>นาที</th><th>สถานะ</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== ตั้งค่า: วาง URL ของ Apps Script Web App (ลงท้าย /exec) ===== */
+const API_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuoMcBlajzH-96fex1Ca6BJQkOCk3IW3ZIFt6bnKO6X6AeMm1QHTh_7z5lKC0-Aru24XsASy1H3CaZSVZeZ1KkRUWnZvRYqqx_50Wc8DLi3TzVWoZPx7xvEBpUWjDmaeHmiL2x1KMCCKtiOG759Usscqe0wMQ9AS1bp74NaqIj024uhqESWqdmQvE9-fvoIifxmRxRWTKdoNYgryi2a-RperpGpbn7hK6xKHbS69W528xXnyfHqDdBeIqgxbQ5ku1udtdF_E8xUjstwyflEx-rRQ9qh72Q&lib=MUAsCVIx6q6ZlwmUIT6aDmEoqp0CymBxD';
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function getKey(again){let k=LS.get('rx_key','');if(!k||again){k=(prompt(again?'รหัสเข้าใช้งานไม่ถูกต้อง กรุณาใส่ใหม่':'ใส่รหัสเข้าใช้งานของหน่วยงาน')||'').trim();LS.set('rx_key',k)}return k}
+function api(action,body={},retry){return fetch(API_URL,{method:'POST',body:JSON.stringify({...body,action,key:getKey()})})
+  .then(r=>r.json()).then(j=>{if(j.auth===false){if(!retry){getKey(true);return api(action,body,true)}throw new Error(j.error)}if(j.error)throw new Error(j.error);return j.data})}
+let CFG=LS.get('rx_cfg',{staff:[],stations:[]}), STEP=LS.get('rx_step','จัดยา'), scanner=null, camOn=false, lastTxt='', lastAt=0, busy=false, PAIRS=[];
+const pad=n=>String(n).padStart(2,'0'), hms=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()), today=()=>ymd(new Date());
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- เริ่มต้น ---------- */
+function tick(){const d=new Date();$('#clk').textContent=hms(d);$('#dte').textContent=d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'2-digit'})}
+setInterval(tick,1000);tick();
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  if(b.dataset.p!=='scan')stopCam(); if(b.dataset.p!=='scan'&&!PAIRS.loaded)loadData();});
+$$('.seg button').forEach(b=>b.onclick=()=>setStep(b.dataset.s));
+function setStep(s){STEP=s;LS.set('rx_step',s);$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  $('#scanCard').className='card '+(s==='จัดยา'?'mode-d':'mode-c');$('#btnCam').textContent=camOn?'⏹ ปิดกล้อง':'📷 เปิดกล้องสแกน VN ('+s+')';}
+function renderCfg(){
+  const sv=LS.get('rx_sel',{});
+  $('#station').innerHTML='<option value="">— เลือกจุด —</option>'+CFG.stations.map(s=>`<option>${esc(s)}</option>`).join('');
+  const roles=[...new Set(CFG.staff.map(s=>s.role||'อื่น ๆ'))];
+  $('#name').innerHTML='<option value="">— เลือกชื่อ —</option>'+roles.map(r=>`<optgroup label="${esc(r)}">`+CFG.staff.filter(s=>(s.role||'อื่น ๆ')===r).map(s=>`<option>${esc(s.name)}</option>`).join('')+'</optgroup>').join('');
+  $('#code').innerHTML='<option value="">— รหัส —</option>'+CFG.staff.map(s=>`<option>${esc(s.code)}</option>`).join('');
+  if(sv.station)$('#station').value=sv.station; if(sv.name){$('#name').value=sv.name;$('#code').value=sv.code||''}
+}
+const saveSel=()=>LS.set('rx_sel',{station:$('#station').value,name:$('#name').value,code:$('#code').value});
+$('#name').onchange=()=>{const s=CFG.staff.find(x=>x.name===$('#name').value);$('#code').value=s?s.code:'';saveSel();renderMine();autoCam()};
+$('#code').onchange=()=>{const s=CFG.staff.find(x=>x.code===$('#code').value);$('#name').value=s?s.name:'';saveSel();renderMine();autoCam()};
+$('#station').onchange=()=>{saveSel();autoCam()};
+renderCfg();setStep(STEP);renderMine();renderQ();
+api('config').then(c=>{CFG=c;LS.set('rx_cfg',c);renderCfg();renderMine()}).catch(e=>toast('โหลดรายชื่อไม่สำเร็จ: '+e.message,'err'));
+$('#f1').value=$('#f2').value=today();$('#tg').value=LS.get('rx_tg',15);
+
+/* ---------- เสียง/แจ้งเตือน ---------- */
+let AC;function beep(ok=true){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=ok?1320:300;o.connect(g);g.connect(AC.destination);g.gain.value=.15;o.start();o.stop(AC.currentTime+(ok?.12:.35))}catch(e){} if(navigator.vibrate)navigator.vibrate(ok?70:[100,60,100]);}
+let tt;function toast(m,c=''){const t=$('#toast');t.textContent=m;t.className='toast on '+c;clearTimeout(tt);tt=setTimeout(()=>t.className='toast',2600)}
+
+/* ---------- กล้อง ---------- */
+function loadLib(){return window.Html5Qrcode?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';s.onload=ok;s.onerror=()=>no(new Error('โหลดตัวสแกนไม่ได้'));document.head.appendChild(s)})}
+function fmts(){const F=Html5QrcodeSupportedFormats;return[F.CODE_128,F.CODE_39,F.CODE_93,F.CODABAR,F.EAN_13,F.ITF,F.QR_CODE]}
+$('#btnCam').onclick=()=>camOn?stopCam():startCam();
+async function startCam(){
+  if(!$('#name').value||!$('#station').value)return toast('กรุณาเลือกจุดและชื่อก่อนสแกน','err');
+  try{await loadLib();$('#reader').style.display='block';
+    scanner=scanner||new Html5Qrcode('reader',{formatsToSupport:fmts(),experimentalFeatures:{useBarCodeDetectorIfSupported:true},verbose:false});
+    await scanner.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>({width:Math.floor(w*.9),height:Math.floor(Math.min(h,w)*.45)})},onScan,()=>{});
+    camOn=true;setStep(STEP);
+  }catch(e){$('#reader').style.display='none';const m=String(e&&e.message||e||'');
+    toast(/NotAllowed|Permission/i.test(m)?'ยังไม่ได้อนุญาตกล้อง: กดไอคอน 🔒 ข้างช่อง URL → กล้อง → อนุญาต':/NotFound/i.test(m)?'ไม่พบกล้องในเครื่องนี้':'เปิดกล้องไม่ได้: '+m.slice(0,60),'err')}
+}
+async function stopCam(){if(scanner&&camOn){try{await scanner.stop()}catch(e){}}camOn=false;$('#reader').style.display='none';setStep(STEP)}
+function onScan(txt){const now=Date.now();if(busy||(txt===lastTxt&&now-lastAt<4000))return;lastTxt=txt;lastAt=now;submitVN(txt)}
+/* ขออนุญาตกล้องอัตโนมัติตั้งแต่เปิดหน้า แล้วเปิดกล้องทันทีเมื่อเลือกจุด+ชื่อครบ */
+function autoCam(){if(!camOn&&$('#name').value&&$('#station').value&&$('#scan').classList.contains('on'))startCam()}
+async function askCam(){loadLib().catch(()=>{});
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return toast('เบราว์เซอร์นี้ใช้กล้องไม่ได้ กรุณาเปิดด้วย Chrome หรือ Safari','err');
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});st.getTracks().forEach(t=>t.stop());
+    if($('#name').value&&$('#station').value)startCam();else toast('อนุญาตกล้องแล้ว ✔ เลือกจุดและชื่อ กล้องจะเปิดเอง','ok');
+  }catch(e){toast('ยังไม่ได้อนุญาตกล้อง: กดไอคอน 🔒 ข้างช่อง URL → กล้อง → อนุญาต','err')}}
+askCam();
+$('#vn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submitVN($('#vn').value)}};
+
+/* ---------- บันทึก ---------- */
+const clean=v=>String(v||'').trim().replace(/[^0-9A-Za-z\-\/]/g,'');
+function submitVN(raw,force){
+  const vn=clean(raw);if(!vn)return toast('ไม่พบ VN','err');
+  const p={vn,step:STEP,name:$('#name').value,code:$('#code').value,station:$('#station').value,force:!!force};
+  if(!p.name||!p.station)return toast('กรุณาเลือกจุดและชื่อก่อน','err');
+  busy=true;if(scanner&&camOn)try{scanner.pause(true)}catch(e){}
+  showRes({vn,step:STEP,pending:true});
+  api('save',p).then(r=>{busy=false;
+      if(r.dup){beep(false);if(confirm(`VN ${vn}\nถูกบันทึก "${STEP}" แล้วเมื่อ ${r.prevTime} น.\nโดย ${r.prevBy}\n\nต้องการบันทึกซ้ำหรือไม่?`))return submitVN(vn,true);showRes({vn,err:'ยกเลิก (บันทึกซ้ำ)'});return resume()}
+      beep(true);$('#vn').value='';showRes(r);addMine(r);resume();})
+    .catch(e=>{busy=false;beep(false);
+      if(!(e instanceof TypeError)){showRes({vn,err:e.message})}else{const q=LS.get('rx_q',[]);p.force=true;p.at=Date.now();q.push(p);LS.set('rx_q',q);renderQ();showRes({vn,err:'เน็ตขัดข้อง เก็บไว้ส่งซ้ำแล้ว'})}
+      resume();});
+}
+function resume(){if(scanner&&camOn)setTimeout(()=>{try{scanner.resume()}catch(e){}},700)}
+function showRes(r){const b=$('#res');b.style.display='block';
+  if(r.err){b.className='res e';b.innerHTML=`<div class="vn">${esc(r.vn)}</div><div class="meta">❌ ${esc(r.err)}</div>`;return}
+  b.className='res '+(r.step==='จัดยา'?'d':'c');
+  if(r.pending){b.innerHTML=`<div class="vn">${esc(r.vn)}</div><div class="meta">⏳ กำลังบันทึก ${esc(r.step)}...</div>`;return}
+  let m=`✔ ${r.step} เวลา <b>${r.time}</b> น.`;
+  if(r.step==='เช็คยา')m+=r.minutes!=null?` · ใช้เวลาหลังจัด <b>${r.minutes.toFixed(1)}</b> นาที (ผู้จัด: ${esc(r.dispBy)})`:' · ⚠️ ไม่พบเวลาจัดยาของ VN นี้';
+  b.innerHTML=`<div class="vn">VN ${esc(r.vn)}</div><div class="meta">${m}</div>`;
+}
+function renderQ(){const q=LS.get('rx_q',[]);$('#q').style.display=q.length?'flex':'none';$('#qn').textContent=`มี ${q.length} รายการรอส่ง`}
+function flushQ(){const q=LS.get('rx_q',[]);if(!q.length)return;const p=q[0];
+  api('save',p).then(r=>{q.shift();LS.set('rx_q',q);renderQ();if(r.ok)addMine(r);q.length?flushQ():toast('ส่งครบแล้ว','ok')}).catch(()=>toast('ยังส่งไม่ได้ ลองใหม่ภายหลัง','err'))}
+/* สถิติส่วนตัวในเครื่อง */
+function addMine(r){const k='rx_mine_'+today();const a=LS.get(k,[]);a.unshift({vn:r.vn,step:r.step,ts:r.ts,min:r.minutes,name:$('#name').value});LS.set(k,a.slice(0,300));renderMine()}
+function renderMine(){const nm=$('#name').value,a=LS.get('rx_mine_'+today(),[]).filter(x=>!nm||x.name===nm);
+  const d=a.filter(x=>x.step==='จัดยา').length,c=a.filter(x=>x.step==='เช็คยา'),mm=c.filter(x=>x.min!=null);
+  $('#mD').textContent=d;$('#mC').textContent=c.length;$('#mA').textContent=mm.length?(mm.reduce((s,x)=>s+x.min,0)/mm.length).toFixed(1):'–';
+  $('#recent').innerHTML=a.slice(0,10).map(x=>`<li><span class="pill ${x.step==='จัดยา'?'p-d':'p-c'}">${x.step}</span><b>${esc(x.vn)}</b><span class="t">${hms(x.ts)}${x.min!=null?' · '+x.min.toFixed(1)+' น.':''}</span></li>`).join('')||'<li class="empty">ยังไม่มีรายการวันนี้</li>';}
+
+/* ---------- Dashboard ---------- */
+function loadData(){const a=$('#f1').value,b=$('#f2').value;if(!a||!b)return;LS.set('rx_tg',+$('#tg').value||15);
+  $('#kpis').innerHTML='<div class="empty">⏳ กำลังโหลด...</div>';
+  api('data',{from:a,to:b}).then(ev=>{build(ev);PAIRS.loaded=true}).catch(e=>{$('#kpis').innerHTML='';toast(e.message,'err')})}
+$('#tg').onchange=loadData;
+function stats(arr){if(!arr.length)return{n:0};const s=[...arr].sort((x,y)=>x-y),q=p=>s[Math.min(s.length-1,Math.floor(p*s.length))];return{n:s.length,avg:s.reduce((a,b)=>a+b,0)/s.length,med:q(.5),p90:q(.9),max:s[s.length-1]}}
+function build(ev){
+  ev.sort((x,y)=>x[0]-y[0]);const TG=+$('#tg').value||15,m={},hour={},st={},sf={};
+  ev.forEach(([t,vn,step,nm,cd,sta])=>{
+    const o=m[vn]||(m[vn]={vn,d:null,c:null});
+    if(step==='จัดยา'){if(!o.d)o.d={t,nm,cd,sta}}else if(!o.c)o.c={t,nm,cd,sta};
+    const h=new Date(t).getHours();hour[h]=hour[h]||{d:0,c:0};hour[h][step==='จัดยา'?'d':'c']++;
+    st[sta]=st[sta]||{d:0,c:0};st[sta][step==='จัดยา'?'d':'c']++;
+    const k=nm;sf[k]=sf[k]||{nm,cd,d:0,c:0,mins:[]};sf[k][step==='จัดยา'?'d':'c']++;});
+  PAIRS=Object.values(m).map(o=>{const min=o.d&&o.c&&o.c.t>=o.d.t?(o.c.t-o.d.t)/60000:null;
+    const status=!o.d?'ไม่พบเวลาจัด':!o.c?'รอเช็ค':min<=TG?'ตามเป้า':'เกินเป้า';if(min!=null&&sf[o.d.nm])sf[o.d.nm].mins.push(min);return{...o,min,status}});
+  const S=stats(PAIRS.filter(p=>p.min!=null).map(p=>p.min)),wait=PAIRS.filter(p=>p.status==='รอเช็ค').length,ok=PAIRS.filter(p=>p.status==='ตามเป้า').length;
+  const k=(l,v,i,c)=>`<div class="kpi" style="--c:${c}"><span>${l}</span><b>${v}</b><i>${i}</i></div>`,f=v=>v==null||isNaN(v)?'–':v.toFixed(1);
+  $('#kpis').innerHTML=k('VN ทั้งหมด',PAIRS.length,'ราย','#2563eb')+k('จัดยาแล้ว',PAIRS.filter(p=>p.d).length,'ราย','#0ea5e9')+k('เช็คยาแล้ว',PAIRS.filter(p=>p.c).length,'ราย','#059669')
+   +k('รอเช็ค',wait,'จัดแล้วยังไม่เช็ค','#d97706')+k('เฉลี่ย จัด→เช็ค',f(S.avg),'นาที · มัธยฐาน '+f(S.med),'#7c3aed')+k('P90 / สูงสุด',f(S.p90),'สูงสุด '+f(S.max)+' นาที','#db2777')
+   +k('ตามเป้า ≤'+TG+' นาที',S.n?Math.round(ok/S.n*100)+'%':'–',ok+' จาก '+S.n+' ราย','#16a34a');
+  const hs=Object.keys(hour).map(Number);let html='';if(hs.length){const lo=Math.min(...hs),hi=Math.max(...hs),mx=Math.max(...hs.map(h=>hour[h].d+hour[h].c));
+    for(let h=lo;h<=hi;h++){const v=hour[h]||{d:0,c:0};html+=`<div class="bar"><span class="n">${v.d+v.c||''}</span><div class="stk" style="height:${(v.d+v.c)/mx*85}%"><div style="flex:${v.d};background:var(--blue)"></div><div style="flex:${v.c};background:var(--green2)"></div></div><span class="x">${pad(h)}</span></div>`}}
+  $('#hours').innerHTML=html||'<div class="empty" style="width:100%">ไม่มีข้อมูล</div>';
+  const bk=[['≤5 นาที',0,5,'#16a34a'],['5–10',5,10,'#65a30d'],['10–15',10,15,'#ca8a04'],['15–30',15,30,'#ea580c'],['>30',30,1e9,'#dc2626']],mins=PAIRS.filter(p=>p.min!=null).map(p=>p.min);
+  $('#dist').innerHTML=mins.length?bk.map(([l,a,b,c])=>{const n=mins.filter(x=>(a===0?x>=0:x>a)&&x<=b).length;return hb(l,n,mins.length,c,n+' ('+Math.round(n/mins.length*100)+'%)')}).join(''):'<div class="empty">ไม่มีข้อมูล</div>';
+  const sk=Object.keys(st).sort((a,b)=>(st[b].d+st[b].c)-(st[a].d+st[a].c)),smx=Math.max(1,...sk.map(s=>st[s].d+st[s].c));
+  $('#sta').innerHTML=sk.map(s=>`<div class="hb"><span class="nm">${esc(s)}</span><span class="tr"><span style="width:${st[s].d/smx*100}%;background:var(--blue)"></span><span style="width:${st[s].c/smx*100}%;background:var(--green2)"></span></span><span class="v">${st[s].d+st[s].c}</span></div>`).join('')||'<div class="empty">ไม่มีข้อมูล</div>';
+  $('#staff').innerHTML=Object.values(sf).sort((a,b)=>(b.d+b.c)-(a.d+a.c)).map(s=>{const a=stats(s.mins);return`<tr><td>${esc(s.nm)}</td><td>${esc(s.cd)}</td><td>${s.d}</td><td>${s.c}</td><td><b>${s.d+s.c}</b></td><td>${f(a.avg)}</td></tr>`}).join('')||'<tr><td colspan="6" class="empty">ไม่มีข้อมูล</td></tr>';
+  renderRows();
+}
+function hb(l,n,t,c,v){return`<div class="hb"><span class="nm">${l}</span><span class="tr"><span style="width:${t?n/t*100:0}%;background:${c}"></span></span><span class="v" style="width:80px">${v}</span></div>`}
+
+/* ---------- ตาราง ---------- */
+const PC={'รอเช็ค':'p-w','ตามเป้า':'p-c','เกินเป้า':'p-r','ไม่พบเวลาจัด':'p-d'};
+function filtered(){const q=$('#srch').value.trim().toLowerCase(),fs=$('#fs').value;
+  return PAIRS.filter(p=>(!fs||p.status===fs)&&(!q||(p.vn+' '+(p.d?p.d.nm:'')+' '+(p.c?p.c.nm:'')).toLowerCase().includes(q)))
+    .sort((a,b)=>((b.d||b.c).t)-((a.d||a.c).t))}
+function renderRows(){const r=filtered();$('#tinfo').textContent=`แสดง ${r.length} จาก ${PAIRS.length} VN · ช่วง ${$('#f1').value} ถึง ${$('#f2').value}`;
+  $('#rows').innerHTML=r.slice(0,1000).map((p,i)=>`<tr><td>${i+1}</td><td><b>${esc(p.vn)}</b></td><td>${p.d?hms(p.d.t):'–'}</td><td>${p.d?esc(p.d.nm):''}</td><td>${p.d?esc(p.d.sta):''}</td><td>${p.c?hms(p.c.t):'–'}</td><td>${p.c?esc(p.c.nm):''}</td><td><b>${p.min!=null?p.min.toFixed(1):'–'}</b></td><td><span class="pill ${PC[p.status]}">${p.status}</span></td></tr>`).join('')||'<tr><td colspan="9" class="empty">ไม่มีข้อมูล</td></tr>'}
+$('#srch').oninput=renderRows;$('#fs').onchange=renderRows;
+function csv(){const dt=t=>{const d=new Date(t);return ymd(d)+' '+hms(t)},c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const L=[['VN','เวลาจัด','ผู้จัด','รหัสผู้จัด','จุดจัด','เวลาเช็ค','ผู้เช็ค','รหัสผู้เช็ค','จุดเช็ค','นาที','สถานะ']].concat(filtered().map(p=>[p.vn,p.d?dt(p.d.t):'',p.d?.nm,p.d?.cd,p.d?.sta,p.c?dt(p.c.t):'',p.c?.nm,p.c?.cd,p.c?.sta,p.min!=null?p.min.toFixed(1):'',p.status]));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.map(r=>r.map(c).join(',')).join('\n')],{type:'text/csv'}));a.download=`RxTime_${$('#f1').value}_${$('#f2').value}.csv`;a.click();}
+</script>
+</body></html>
