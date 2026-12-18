@@ -140,7 +140,8 @@ tr:nth-child(even) td{background:#fafcff}
 
 <script>
 /* ===== ตั้งค่า: วาง URL ของ Apps Script Web App (ลงท้าย /exec) ===== */
-https://script.google.com/macros/s/AKfycbwDmzYEhqyy-KxH-jABLkyMv9_6B_-Bq6QZyuVrgrY7u6gdG6NoHCjiLfFxz3dHcZzN/exec
+const API_URL = 'https://script.google.com/macros/s/AKfycbwDmzYEhqyy-KxH-jABLkyMv9_6B_-Bq6QZyuVrgrY7u6gdG6NoHCjiLfFxz3dHcZzN/exec';
+
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function getKey(again){let k=LS.get('rx_key','');if(!k||again){k=(prompt(again?'รหัสเข้าใช้งานไม่ถูกต้อง กรุณาใส่ใหม่':'ใส่รหัสเข้าใช้งานของหน่วยงาน')||'').trim();LS.set('rx_key',k)}return k}
