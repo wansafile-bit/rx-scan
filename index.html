@@ -140,8 +140,7 @@ tr:nth-child(even) td{background:#fafcff}
 
 <script>
 /* ===== ตั้งค่า: วาง URL ของ Apps Script Web App (ลงท้าย /exec) ===== */
-const API_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFuoMcBlajzH-96fex1Ca6BJQkOCk3IW3ZIFt6bnKO6X6AeMm1QHTh_7z5lKC0-Aru24XsASy1H3CaZSVZeZ1KkRUWnZvRYqqx_50Wc8DLi3TzVWoZPx7xvEBpUWjDmaeHmiL2x1KMCCKtiOG759Usscqe0wMQ9AS1bp74NaqIj024uhqESWqdmQvE9-fvoIifxmRxRWTKdoNYgryi2a-RperpGpbn7hK6xKHbS69W528xXnyfHqDdBeIqgxbQ5ku1udtdF_E8xUjstwyflEx-rRQ9qh72Q&lib=MUAsCVIx6q6ZlwmUIT6aDmEoqp0CymBxD';
-
+https://script.google.com/macros/s/AKfycbwDmzYEhqyy-KxH-jABLkyMv9_6B_-Bq6QZyuVrgrY7u6gdG6NoHCjiLfFxz3dHcZzN/exec
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function getKey(again){let k=LS.get('rx_key','');if(!k||again){k=(prompt(again?'รหัสเข้าใช้งานไม่ถูกต้อง กรุณาใส่ใหม่':'ใส่รหัสเข้าใช้งานของหน่วยงาน')||'').trim();LS.set('rx_key',k)}return k}
