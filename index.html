@@ -14,7 +14,7 @@ header{background:linear-gradient(120deg,#1e3a8a,#2563eb 55%,#0ea5e9);color:#fff
 .top h1{font-size:18px;font-weight:700;line-height:1.2}.top small{font-weight:400;opacity:.85;font-size:12.5px}
 .clock{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}.clock b{font-size:22px;display:block;line-height:1}.clock span{font-size:11.5px;opacity:.85;font-weight:400}
 nav{display:flex;gap:4px;margin-top:12px}
-nav button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.8);font:inherit;font-size:15px;padding:10px 4px;border-radius:12px 12px 0 0;cursor:pointer}
+nav button{flex:1;white-space:nowrap;border:0;background:transparent;color:rgba(255,255,255,.8);font:inherit;font-size:15px;padding:10px 4px;border-radius:12px 12px 0 0;cursor:pointer}
 nav button.on{background:var(--bg);color:var(--blue)}
 main{max-width:1100px;margin:0 auto;padding:14px}
 .page{display:none}.page.on{display:block}
@@ -29,7 +29,7 @@ main{max-width:1100px;margin:0 auto;padding:14px}
 select,input{width:100%;font:inherit;font-size:17px;font-weight:600;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
 select:focus,input:focus{border-color:var(--blue)}
 .btn{border:0;border-radius:14px;padding:14px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;color:#fff;background:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.big{width:100%;font-size:20px;padding:18px}.btn.g{background:var(--green)}.btn.r{background:var(--red)}.btn.o{background:#fff;color:var(--blue);border:2px solid var(--blue)}.btn.s{padding:10px 14px;font-size:15px}
+.btn.big{width:100%;font-size:20px;padding:18px;white-space:nowrap}.btn.g{background:var(--green)}.btn.r{background:var(--red)}.btn.o{background:#fff;color:var(--blue);border:2px solid var(--blue)}.btn.s{padding:10px 14px;font-size:15px}
 .mode-d .btn.main{background:linear-gradient(135deg,var(--blue),var(--blue2))}.mode-c .btn.main{background:linear-gradient(135deg,var(--green),var(--green2))}
 #reader{border-radius:14px;overflow:hidden;margin-top:12px;display:none;background:#000}#reader video{border-radius:14px}
 .row{display:flex;gap:8px;margin-top:10px}.row input{flex:1}
@@ -70,6 +70,43 @@ tr:nth-child(even) td{background:#fafcff}
 .conn.ok{background:#dcfce7;color:#166534}.conn.bad{background:#fee2e2;color:#991b1b}.conn button{margin-left:auto;flex:none}
 details.set summary{cursor:pointer;font-size:16px;list-style:none}details.set summary::-webkit-details-marker{display:none}
 details.set .f{margin-top:10px}details.set .f span{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+/* ----- เลือกจุด / ผู้ปฏิบัติงาน ----- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:15px;font-weight:700;color:#334155;cursor:pointer;white-space:nowrap}
+.chip.on{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 6px 14px rgba(37,99,235,.25)}
+.mode-c-all .chip.on{background:linear-gradient(135deg,var(--green),var(--green2));box-shadow:0 6px 14px rgba(5,150,105,.25)}
+.who{width:100%;display:flex;align-items:center;gap:12px;border:2px dashed #cbd5e1;background:#f8fafc;border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer;text-align:left;color:var(--ink)}
+.who.set{border-style:solid;border-color:var(--line);background:#fff;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.who .tx{flex:1;min-width:0}.who .tx b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .tx small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.who .go{color:var(--blue);font-size:14px;white-space:nowrap}
+.av{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:700;background:var(--c,#64748b);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.av.sm{width:38px;height:38px;border-radius:12px;font-size:17px}
+/* bottom sheet */
+.sbg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:60;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+.sbg.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;height:88vh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sh-top{padding:10px 16px 12px;border-bottom:1px solid var(--line)}
+.grab{width:44px;height:5px;border-radius:9px;background:#cbd5e1;margin:0 auto 10px}
+.sh-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.sh-h b{font-size:19px;flex:1}
+.sh-h .stp{font-size:12.5px;padding:4px 10px;border-radius:99px;color:#fff}
+.xbtn{border:0;background:#f1f5f9;width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer;color:#334155}
+.sh-q{position:relative}.sh-q input{padding-left:42px;background:#f8fafc;font-size:16px}
+.sh-q:before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px}
+.tabs{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:700;background:#f1f5f9;color:#475569;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--c,#0f172a);color:#fff}
+.sh-list{flex:1;overflow-y:auto;padding:0 10px 20px;-webkit-overflow-scrolling:touch}
+.gh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.96);backdrop-filter:blur(4px);padding:12px 6px 6px;font-size:13.5px;color:var(--c);font-weight:700}
+.gh:before{content:'';width:10px;height:10px;border-radius:3px;background:var(--c)}
+.gh span{margin-left:auto;color:var(--mut);font-weight:600;font-size:12.5px}
+.pr{width:100%;display:flex;align-items:center;gap:12px;border:0;background:#fff;border-radius:14px;padding:8px 8px;font:inherit;cursor:pointer;text-align:left;color:var(--ink)}
+.pr:active{background:#eff6ff}.pr.sel{background:#eff6ff;outline:2px solid #bfdbfe}
+.pr .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+.pr .nm i{font-style:normal;color:var(--mut);font-weight:600;font-size:13.5px;margin-right:3px}
+.pr .cd{flex:none;font-size:12.5px;font-weight:700;color:#475569;background:#f1f5f9;border-radius:8px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.nohit{text-align:center;color:var(--mut);padding:40px 10px;font-weight:400}
 .hint{font-size:12.5px;color:var(--mut);font-weight:400;margin-top:8px}
 @media(max-width:700px){.two{grid-template-columns:1fr}.kpi b{font-size:26px}header{position:static;padding-top:10px}.top small{display:none}.clock b{font-size:18px}}
 </style></head>
@@ -78,7 +115,7 @@ details.set .f{margin-top:10px}details.set .f span{font-size:13px;color:var(--mu
   <div class="top"><div class="logo">💊</div>
     <div><h1>Rx Time Scan</h1><small>ระบบลงเวลาจัดยา–เช็คยา ด้วยบาร์โค้ด VN</small></div>
     <div class="clock"><b id="clk">--:--:--</b><span id="dte"></span></div></div>
-  <nav><button class="on" data-p="scan">📷 สแกน</button><button data-p="dash">📊 Dashboard</button><button data-p="tbl">📋 ตารางข้อมูล</button></nav>
+  <nav><button class="on" data-p="scan">📷 สแกน</button><button data-p="dash">📊 Dashboard</button><button data-p="tbl">📋 ตาราง</button></nav>
 </header>
 
 <main>
@@ -89,14 +126,15 @@ details.set .f{margin-top:10px}details.set .f span{font-size:13px;color:var(--mu
     <span class="lbl">ขั้นตอน</span>
     <div class="seg"><button class="d" data-s="จัดยา">📦 จัดยา<small>Dispensing</small></button><button class="c" data-s="เช็คยา">✅ เช็คยา<small>Checking</small></button></div>
   </div>
-  <div class="card"><div class="grid2">
-    <div class="full"><span class="lbl">จุดปฏิบัติงาน</span><select id="station"></select></div>
-    <div><span class="lbl">ชื่อบุคลากร</span><select id="name"></select></div>
-    <div><span class="lbl">รหัส</span><select id="code"></select></div>
-  </div></div>
+  <div class="card" id="selCard">
+    <span class="lbl">จุดปฏิบัติงาน</span><div class="chips" id="stChips"></div>
+    <span class="lbl" style="margin-top:14px">ผู้ปฏิบัติงาน</span>
+    <button class="who" id="whoBtn" onclick="openPk()"></button>
+    <input type="hidden" id="station"><input type="hidden" id="name"><input type="hidden" id="code">
+  </div>
 
   <div class="card" id="scanCard">
-    <button class="btn big main" id="btnCam">📷 เปิดกล้องสแกน VN</button>
+    <button class="btn big main" id="btnCam">📷 สแกน VN</button>
     <div id="reader"></div>
     <div class="row"><input id="vn" inputmode="numeric" placeholder="หรือพิมพ์ / ยิงเครื่องสแกน VN แล้วกด Enter" autocomplete="off"></div>
     <div class="res" id="res"></div>
@@ -149,8 +187,21 @@ details.set .f{margin-top:10px}details.set .f span{font-size:13px;color:var(--mu
 </main>
 <div class="toast" id="toast"></div>
 
+<!-- ===== หน้าต่างเลือกผู้ปฏิบัติงาน ===== -->
+<div class="sbg" id="pk" onclick="if(event.target===this)closePk()">
+  <div class="sheet">
+    <div class="sh-top">
+      <div class="grab"></div>
+      <div class="sh-h"><b>เลือกผู้ปฏิบัติงาน</b><span class="stp" id="pkStep"></span><button class="xbtn" onclick="closePk()">✕</button></div>
+      <div class="sh-q"><input id="pkQ" placeholder="ค้นหาชื่อ นามสกุล หรือรหัส" autocomplete="off"></div>
+      <div class="tabs" id="pkTabs"></div>
+    </div>
+    <div class="sh-list" id="pkList"></div>
+  </div>
+</div>
+
 <script>
-/* ===== ตั้งค่า: URL ของ Apps Script Web App (ลงท้าย /exec) ===== */
+/* ===== ตั้งค่า: วาง URL ของ Apps Script Web App (ลงท้าย /exec) ===== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwDmzYEhqyy-KxH-jABLkyMv9_6B_-Bq6QZyuVrgrY7u6gdG6NoHCjiLfFxz3dHcZzN/exec';
 const API_KEY_DEFAULT = '';   // ไม่ใช้รหัส (เว้นว่างไว้)
 
@@ -184,19 +235,58 @@ $$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classLi
   if(b.dataset.p!=='scan')stopCam(); if(b.dataset.p!=='scan'&&!PAIRS.loaded)loadData();});
 $$('.seg button').forEach(b=>b.onclick=()=>setStep(b.dataset.s));
 function setStep(s){STEP=s;LS.set('rx_step',s);$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
-  $('#scanCard').className='card '+(s==='จัดยา'?'mode-d':'mode-c');$('#btnCam').textContent=camOn?'⏹ ปิดกล้อง':'📷 เปิดกล้องสแกน VN ('+s+')';}
+  $('#scanCard').className='card '+(s==='จัดยา'?'mode-d':'mode-c');$('#selCard').className='card '+(s==='จัดยา'?'':'mode-c-all');if(CFG.stations.length)renderStations();$('#btnCam').textContent=camOn?'⏹ ปิดกล้อง':'📷 สแกน VN · '+s;}
+/* ---------- รายชื่อ / จุด ---------- */
+const ROLE_COLOR={'เภสัชกร':'#4f46e5','จพง.':'#059669','พนักงานห้องยา':'#d97706'};
+const roleColor=r=>ROLE_COLOR[r]||'#64748b';
+/* ลำดับกลุ่ม: จัดยา → พนักงานห้องยาก่อน / เช็คยา → จพง. ก่อน */
+const roleOrder=()=>STEP==='จัดยา'?['พนักงานห้องยา','จพง.','เภสัชกร']:['จพง.','เภสัชกร','พนักงานห้องยา'];
+const PREFIX=/^(นางสาว|น\.ส\.|นาง|นาย|ภญ\.|ภก\.|ดร\.)\s*/;
+const splitName=n=>{const m=String(n).match(PREFIX);let pf=m?m[1]:'';if(pf==='นางสาว')pf='น.ส.';return{pf,nm:String(n).replace(PREFIX,'').trim()}};
+const initial=n=>{const t=splitName(n).nm.replace(/^[เแโใไ]+/,'');return t.charAt(0)||'?'};
+const norm=t=>String(t||'').toLowerCase().replace(/[\s.]/g,'');
 function renderCfg(){
   const sv=LS.get('rx_sel',{});
-  $('#station').innerHTML='<option value="">— เลือกจุด —</option>'+CFG.stations.map(s=>`<option>${esc(s)}</option>`).join('');
-  const roles=[...new Set(CFG.staff.map(s=>s.role||'อื่น ๆ'))];
-  $('#name').innerHTML='<option value="">— เลือกชื่อ —</option>'+roles.map(r=>`<optgroup label="${esc(r)}">`+CFG.staff.filter(s=>(s.role||'อื่น ๆ')===r).map(s=>`<option>${esc(s.name)}</option>`).join('')+'</optgroup>').join('');
-  $('#code').innerHTML='<option value="">— รหัส —</option>'+CFG.staff.map(s=>`<option>${esc(s.code)}</option>`).join('');
-  if(sv.station)$('#station').value=sv.station; if(sv.name){$('#name').value=sv.name;$('#code').value=sv.code||''}
+  if(sv.station&&CFG.stations.includes(sv.station))$('#station').value=sv.station;
+  if(sv.name&&CFG.staff.some(x=>x.name===sv.name)){$('#name').value=sv.name;$('#code').value=sv.code||''}
+  renderStations();renderWho();
 }
+function renderStations(){
+  const key=STEP==='จัดยา'?'จัด':'เช็ค',list=[...CFG.stations].sort((a,b)=>(b.includes(key)-a.includes(key)));
+  $('#stChips').innerHTML=list.map(s=>`<button class="chip ${s===$('#station').value?'on':''}" data-s="${esc(s)}">${esc(s)}</button>`).join('')||'<span class="hint">ยังไม่มีจุดปฏิบัติงานในชีต Stations</span>';
+  $$('#stChips .chip').forEach(b=>b.onclick=()=>{$('#station').value=b.dataset.s;saveSel();renderStations();autoCam()});
+}
+function renderWho(){const n=$('#name').value,p=CFG.staff.find(x=>x.name===n),b=$('#whoBtn');
+  if(!p){b.className='who';b.innerHTML='<span class="av" style="--c:#cbd5e1">👤</span><span class="tx"><b>แตะเพื่อเลือกชื่อ</b><small>ค้นหาด้วยชื่อ นามสกุล หรือรหัสได้</small></span><span class="go">เลือก ›</span>';return}
+  const c=roleColor(p.role);
+  b.className='who set';b.innerHTML=`<span class="av" style="--c:${c}">${esc(initial(p.name))}</span><span class="tx"><b>${esc(p.name)}</b><small>รหัส ${esc(p.code)} · <span style="color:${c}">${esc(p.role||'-')}</span></small></span><span class="go">เปลี่ยน ›</span>`;}
 const saveSel=()=>LS.set('rx_sel',{station:$('#station').value,name:$('#name').value,code:$('#code').value});
-$('#name').onchange=()=>{const s=CFG.staff.find(x=>x.name===$('#name').value);$('#code').value=s?s.code:'';saveSel();renderMine();autoCam()};
-$('#code').onchange=()=>{const s=CFG.staff.find(x=>x.code===$('#code').value);$('#name').value=s?s.name:'';saveSel();renderMine();autoCam()};
-$('#station').onchange=()=>{saveSel();autoCam()};
+function pickPerson(name){const p=CFG.staff.find(x=>x.name===name);if(!p)return;
+  $('#name').value=p.name;$('#code').value=p.code;saveSel();
+  const rc=LS.get('rx_recent',[]).filter(x=>x!==p.name);rc.unshift(p.name);LS.set('rx_recent',rc.slice(0,3));
+  closePk();renderWho();renderMine();autoCam()}
+/* ---------- หน้าต่างเลือกชื่อ ---------- */
+let pkRole='';
+function openPk(){pkRole='';$('#pkQ').value='';$('#pkStep').textContent=STEP;$('#pkStep').style.background=STEP==='จัดยา'?'var(--blue)':'var(--green)';
+  $('#pk').classList.add('on');renderPk();setTimeout(()=>{const sel=$('#pkList .sel');if(sel)sel.scrollIntoView({block:'center'})},50)}
+function closePk(){$('#pk').classList.remove('on')}
+function renderPk(){
+  const order=roleOrder(),roles=[...new Set([...order,...CFG.staff.map(s=>s.role||'อื่น ๆ')])].filter(r=>CFG.staff.some(s=>(s.role||'อื่น ๆ')===r));
+  $('#pkTabs').innerHTML=`<button class="tab ${pkRole?'':'on'}" data-r="">ทั้งหมด ${CFG.staff.length}</button>`+roles.map(r=>`<button class="tab ${pkRole===r?'on':''}" data-r="${esc(r)}" style="--c:${roleColor(r)}">${esc(r)} ${CFG.staff.filter(s=>(s.role||'อื่น ๆ')===r).length}</button>`).join('');
+  $$('#pkTabs .tab').forEach(b=>b.onclick=()=>{pkRole=b.dataset.r;renderPk()});
+  const q=norm($('#pkQ').value),cur=$('#name').value;
+  const hit=s=>(!pkRole||(s.role||'อื่น ๆ')===pkRole)&&(!q||norm(s.name).includes(q)||norm(splitName(s.name).nm).includes(q)||norm(s.code).includes(q));
+  const row=s=>{const sp=splitName(s.name);return`<button class="pr ${s.name===cur?'sel':''}" data-n="${esc(s.name)}"><span class="av sm" style="--c:${roleColor(s.role)}">${esc(initial(s.name))}</span><span class="nm"><i>${esc(sp.pf)}</i>${esc(sp.nm)}</span><span class="cd">${esc(s.code)}</span></button>`};
+  let html='';
+  const rc=LS.get('rx_recent',[]).map(n=>CFG.staff.find(s=>s.name===n)).filter(Boolean).filter(hit);
+  if(!q&&!pkRole&&rc.length)html+=`<div class="gh" style="--c:#0f172a">ใช้ล่าสุดในเครื่องนี้</div>`+rc.map(row).join('');
+  roles.forEach(r=>{const g=CFG.staff.filter(s=>(s.role||'อื่น ๆ')===r&&hit(s)).sort((a,b)=>splitName(a.name).nm.localeCompare(splitName(b.name).nm,'th'));
+    if(g.length)html+=`<div class="gh" style="--c:${roleColor(r)}">${esc(r)}<span>${g.length} คน</span></div>`+g.map(row).join('')});
+  $('#pkList').innerHTML=html||'<div class="nohit">ไม่พบชื่อที่ค้นหา</div>';
+  $$('#pkList .pr').forEach(b=>b.onclick=()=>pickPerson(b.dataset.n));
+}
+$('#pkQ').oninput=renderPk;
+$('#pkQ').onkeydown=e=>{if(e.key==='Enter'){const f=$('#pkList .pr');if(f)pickPerson(f.dataset.n)}};
 renderCfg();setStep(STEP);renderMine();renderQ();
 $('#setUrl').value=apiUrl();
 loadCfg();
